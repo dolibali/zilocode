@@ -12,10 +12,6 @@ packages/zilocode-vscode/dist/
 packages/zilocode-vscode/.zilocode-data/
 packages/zilocode-vscode/bin/kilo
 
-# local linked dependencies (optional in this repo)
-packages/opencode
-packages/sdk
-
 # local docs/prompts (internal)
 PLAN.md
 PROMPT.md

@@ -1,0 +1,3 @@
+[submodule "packages/kilocode"]
+	path = packages/kilocode
+	url = https://github.com/dolibali/kilocode.git

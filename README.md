@@ -26,6 +26,9 @@ zilocode/
 ├── turbo.json
 ├── tsconfig.json
 └── packages/
+    ├── kilocode/             # git submodule
+    ├── opencode -> kilocode/packages/opencode
+    ├── sdk -> kilocode/packages/sdk/js
     └── zilocode-vscode/
         ├── src/                # Extension Host (Node)
         ├── webview-ui/         # SolidJS Webview
@@ -63,14 +66,20 @@ bun run --cwd packages/zilocode-vscode compile
 
 ## 与 opencode/kilocode 的关系
 
-本仓库默认只包含 `zilocode-vscode` 代码。
-如果你要复用本地 `kilocode` 的 `opencode`/`sdk` 源码，请按需在 `packages/` 下创建软链接：
+本仓库通过 git submodule 管理 `kilocode` 依赖源码。
+首次 clone 后请初始化 submodule：
 
 ```bash
-cd zilocode
-ln -s ../../kilocode/packages/opencode packages/opencode
-ln -s ../../kilocode/packages/sdk/js packages/sdk
+git clone --recursive <your-repo-url>
+# 或者
+git submodule update --init --recursive
 ```
+
+依赖映射关系：
+
+- `packages/kilocode`：submodule 仓库
+- `packages/opencode`：软链接到 `packages/kilocode/packages/opencode`
+- `packages/sdk`：软链接到 `packages/kilocode/packages/sdk/js`
 
 > `script/local-bin.ts` 会优先使用编译好的 `opencode` 二进制；如果本地无法编译，会生成开发用 shim 启动脚本。
 
