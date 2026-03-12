@@ -59,6 +59,7 @@ export class ServerManager implements vscode.Disposable {
     const serverProcess = spawn(cliPath, ["serve", "--port", "0"], {
       env: {
         ...process.env,
+        KILO_SERVER_USERNAME: "kilo",
         KILO_SERVER_PASSWORD: password,
         KILO_CLIENT: "vscode",
         KILO_TELEMETRY_LEVEL: "off",

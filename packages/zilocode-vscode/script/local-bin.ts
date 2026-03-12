@@ -72,7 +72,7 @@ function findBinaryInDist(): string | null {
   return null
 }
 
-function writeDevShim(targetPath: string): void {
+function writeDevShim(targetPath: string, bunBin: string): void {
   if (process.platform === "win32") {
     writeFileSync(
       targetPath,
@@ -81,7 +81,9 @@ function writeDevShim(targetPath: string): void {
         "set SCRIPT_DIR=%~dp0",
         "set OPENCODE_ROOT=%SCRIPT_DIR%..\\..\\opencode",
         'if "%XDG_DATA_HOME%"=="" set XDG_DATA_HOME=%SCRIPT_DIR%..\\.zilocode-data',
-        'bun run --cwd "%OPENCODE_ROOT%" --conditions=browser src/index.ts %*',
+        `set BUN_BIN=${bunBin}`,
+        'if not exist "%BUN_BIN%" set BUN_BIN=bun',
+        '"%BUN_BIN%" run --cwd "%OPENCODE_ROOT%" --conditions=browser src/index.ts %*',
       ].join("\r\n"),
       "utf8",
     )
@@ -97,7 +99,15 @@ function writeDevShim(targetPath: string): void {
       'OPENCODE_ROOT="$(cd -- "${SCRIPT_DIR}/../../opencode" && pwd)"',
       'export XDG_DATA_HOME="${XDG_DATA_HOME:-${SCRIPT_DIR}/../.zilocode-data}"',
       'mkdir -p "${XDG_DATA_HOME}"',
-      'exec bun run --cwd "${OPENCODE_ROOT}" --conditions=browser src/index.ts "$@"',
+      `BUN_BIN=${JSON.stringify(bunBin)}`,
+      'if [ ! -x "${BUN_BIN}" ]; then',
+      '  BUN_BIN="$(command -v bun || true)"',
+      "fi",
+      'if [ -z "${BUN_BIN}" ]; then',
+      '  echo "[local-bin] bun executable not found. Please install bun or regenerate bin/kilo." >&2',
+      "  exit 1",
+      "fi",
+      'exec "${BUN_BIN}" run --cwd "${OPENCODE_ROOT}" --conditions=browser src/index.ts "$@"',
       "",
     ].join("\n"),
     "utf8",
@@ -139,6 +149,7 @@ async function main(): Promise<void> {
   }
 
   await $`mkdir -p ${targetBinDir}`
+  const bunBin = process.execPath
   const source = await ensureBinary()
   if (source) {
     await $`cp ${source} ${targetBinPath}`
@@ -147,7 +158,7 @@ async function main(): Promise<void> {
     return
   }
 
-  writeDevShim(targetBinPath)
+  writeDevShim(targetBinPath, bunBin)
   chmodSync(targetBinPath, 0o755)
   log(`Created dev shim launcher at ${relative(extensionDir, targetBinPath)}.`)
 }
