@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# build outputs
+.turbo/
+coverage/
+*.tsbuildinfo
+packages/zilocode-vscode/dist/
+
+# local runtime data
+packages/zilocode-vscode/.zilocode-data/
+packages/zilocode-vscode/bin/kilo
+
+# local linked dependencies (optional in this repo)
+packages/opencode
+packages/sdk
+
+# local docs/prompts (internal)
+PLAN.md
+PROMPT.md
+
+# IDE / OS
+.DS_Store
+.idea/
+*.log
+
+# keep shared debug/task configs, ignore personal workspace settings
+.vscode/settings.json

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "zilocode",
+  "displayName": "Zilocode",
+  "description": "Minimal VS Code extension that reuses opencode backend and supports parallel agent sessions.",
+  "version": "0.1.0",
+  "publisher": "zilocode",
+  "icon": "assets/icons/zilocode.svg",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "activationEvents": [
+    "onView:zilocode.sidebarView",
+    "onCommand:zilocode.agentManager.open"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "zilocode-sidebar",
+          "title": "Zilocode",
+          "icon": "assets/icons/zilocode.svg"
+        }
+      ]
+    },
+    "views": {
+      "zilocode-sidebar": [
+        {
+          "type": "webview",
+          "id": "zilocode.sidebarView",
+          "name": "Zilocode"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "zilocode.agentManager.open",
+        "title": "Zilocode: Open Agent Manager"
+      }
+    ]
+  },
+  "scripts": {
+    "prepare:cli-binary": "bun script/local-bin.ts",
+    "compile": "bun run prepare:cli-binary && bun run typecheck && node esbuild.js",
+    "watch": "bun run prepare:cli-binary && node esbuild.js --watch",
+    "package": "bun run prepare:cli-binary && bun run typecheck && node esbuild.js --production",
+    "typecheck": "bun run check-types:extension && bun run check-types:webview",
+    "check-types:extension": "tsc --noEmit --project tsconfig.json",
+    "check-types:webview": "tsc --noEmit --project webview-ui/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@types/vscode": "^1.108.0",
+    "esbuild": "^0.27.2",
+    "esbuild-plugin-solid": "^0.6.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "simple-git": "^3.31.1",
+    "solid-js": "^1.9.11"
+  }
+}

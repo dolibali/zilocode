@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "sourceMap": true,
+    "strict": true,
+    "types": [
+      "node",
+      "vscode"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@kilocode/sdk/v2/client": [
+        "../sdk/src/v2/client.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "webview-ui/**/*"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Zilocode - Run Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--disable-extensions",
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/zilocode-vscode"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/packages/zilocode-vscode/dist/**/*.js"
+      ],
+      "preLaunchTask": "Zilocode - Compile"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+:root {
+  color-scheme: light dark;
+  --zi-surface-0: var(--vscode-editor-background);
+  --zi-surface-1: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 76%, transparent);
+  --zi-surface-2: color-mix(in srgb, var(--vscode-sideBar-background) 70%, transparent);
+  --zi-border: var(--vscode-editorWidget-border, rgba(120, 120, 120, 0.32));
+  --zi-focus: var(--vscode-focusBorder, #3b82f6);
+  --zi-text: var(--vscode-foreground);
+  --zi-muted: var(--vscode-descriptionForeground, rgba(148, 163, 184, 0.9));
+  --zi-ok: #22c55e;
+  --zi-warn: #f59e0b;
+  --zi-err: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--zi-text);
+  font-family: var(--vscode-font-family, "SF Pro Text", "Segoe UI", sans-serif);
+  font-size: 13px;
+  line-height: 1.45;
+  background:
+    radial-gradient(900px 520px at -12% -30%, color-mix(in srgb, var(--vscode-button-background) 12%, transparent), transparent 55%),
+    radial-gradient(1200px 680px at 118% -44%, color-mix(in srgb, var(--vscode-textLink-foreground) 10%, transparent), transparent 58%),
+    var(--zi-surface-0);
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border-radius: 9px;
+  border: 1px solid var(--zi-border);
+  background: color-mix(in srgb, var(--zi-surface-1) 92%, transparent);
+  padding: 7px 11px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 80ms ease;
+}
+
+button:hover {
+  border-color: color-mix(in srgb, var(--zi-focus) 55%, var(--zi-border));
+  background: color-mix(in srgb, var(--zi-surface-2) 95%, transparent);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.primary {
+  border-color: transparent;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--vscode-button-background) 96%, white 4%),
+    color-mix(in srgb, var(--vscode-button-background) 82%, black 18%)
+  );
+  color: var(--vscode-button-foreground);
+}
+
+button.danger {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  min-height: 0;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--zi-border);
+  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--zi-surface-0) 88%, transparent);
+}
+
+.status-bar > button {
+  margin-left: auto;
+}
+
+.status-bar .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dot.connecting {
+  background: var(--zi-warn);
+}
+
+.dot.connected {
+  background: var(--zi-ok);
+}
+
+.dot.disconnected,
+.dot.error {
+  background: var(--zi-err);
+}
+
+.content {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(154px, 32%) minmax(0, 1fr);
+}
+
+.session-list {
+  border-bottom: 1px solid var(--zi-border);
+  padding: 10px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: color-mix(in srgb, var(--zi-surface-1) 68%, transparent);
+}
+
+.session-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border-color: color-mix(in srgb, var(--zi-border) 90%, transparent);
+}
+
+.session-item.active {
+  border-color: var(--zi-focus);
+  background: color-mix(in srgb, var(--vscode-button-background) 14%, transparent);
+}
+
+.session-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-status {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--zi-muted);
+}
+
+.session-status.busy {
+  color: var(--zi-warn);
+}
+
+.session-status.retry {
+  color: var(--zi-err);
+}
+
+.chat-view {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: color-mix(in srgb, var(--zi-surface-0) 97%, transparent);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--zi-border);
+  font-size: 12px;
+  color: var(--zi-muted);
+}
+
+.message-list {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  border: 1px solid color-mix(in srgb, var(--zi-border) 90%, transparent);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: color-mix(in srgb, var(--zi-surface-1) 82%, transparent);
+}
+
+.message.user {
+  background: color-mix(in srgb, var(--vscode-button-background) 11%, transparent);
+}
+
+.message.assistant {
+  background: color-mix(in srgb, var(--zi-surface-2) 86%, transparent);
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 11px;
+  color: var(--zi-muted);
+}
+
+.message-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.part-text {
+  white-space: pre-wrap;
+}
+
+.part-tool,
+.part-generic,
+.part-tool-body {
+  border: 1px solid var(--zi-border);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  overflow: auto;
+}
+
+.part-tool-header {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.part-reasoning {
+  border: 1px dashed var(--zi-border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.chat-input-row {
+  border-top: 1px solid var(--zi-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--zi-surface-1) 72%, transparent);
+}
+
+textarea,
+input {
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--vscode-input-border, var(--zi-border));
+  background: var(--vscode-input-background, color-mix(in srgb, var(--zi-surface-0) 90%, transparent));
+  color: var(--vscode-input-foreground, var(--zi-text));
+  padding: 8px 10px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+  max-height: 44vh;
+}
+
+textarea:focus,
+input:focus,
+button:focus-visible {
+  outline: 1px solid var(--zi-focus);
+  outline-offset: 1px;
+}
+
+.permission-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.permission-dialog {
+  width: min(680px, 100%);
+  max-height: 80vh;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--zi-border);
+  background: color-mix(in srgb, var(--zi-surface-0) 96%, transparent);
+  padding: 16px;
+}
+
+.permission-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (min-width: 920px) {
+  .content {
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .session-list {
+    border-right: 1px solid var(--zi-border);
+    border-bottom: 0;
+  }
+}

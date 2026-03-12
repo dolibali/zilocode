@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "strict": true,
+    "baseUrl": "..",
+    "paths": {
+      "@kilocode/sdk/v2/client": [
+        "../sdk/src/v2/client.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "agent-manager/**/*"
+  ]
+}
